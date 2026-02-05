@@ -1,4 +1,4 @@
-# CLAUDE.md - Contributor Guide
+# AGENTS.md - Contributor Guide
 
 > **For End Users:** See [README.md](README.md) for installation and usage.
 >
@@ -6,18 +6,16 @@
 
 ## What This Is
 
-This repository contains a **Claude Code skill** - executable documentation that Claude loads to provide Terraform/OpenTofu expertise. Think of it as:
+This repository contains an **AI agent skill** - executable documentation that AI agents load to provide Terraform/OpenTofu expertise. Think of it as:
 
 - **Prompt engineering as infrastructure**: Version-controlled AI instructions
-- **Domain knowledge artifact**: Encoding terraform-best-practices.com into Claude's context
+- **Domain knowledge artifact**: Encoding terraform-best-practices.com into the agent's context
 - **Meta-project**: Building instructions for an AI assistant
 
 ## Repository Structure
 
 ```
 terraform-skill/
-├── .claude-plugin/
-│   └── marketplace.json                  # Marketplace and plugin metadata
 ├── SKILL.md                              # Core skill file (~524 lines)
 ├── references/                           # Reference files (progressive disclosure)
 │   ├── ci-cd-workflows.md                # CI/CD templates (~473 lines)
@@ -27,35 +25,34 @@ terraform-skill/
 │   ├── security-compliance.md            # Security guidance (~470 lines)
 │   └── testing-frameworks.md             # Testing guides (~563 lines)
 ├── README.md                             # For GitHub/marketplace users
-├── CLAUDE.md                             # For contributors (YOU ARE HERE)
+├── AGENTS.md                             # For contributors (YOU ARE HERE)
 └── LICENSE                               # Apache 2.0
 ```
 
 ### File Roles
 
-| File | Audience | Purpose |
-|------|----------|---------|
-| `.claude-plugin/marketplace.json` | Claude Code | Marketplace and plugin metadata |
-| `SKILL.md` | Claude Code | Core skill (~524 lines, ~4.4K tokens) |
-| `references/*.md` | Claude Code | Reference files loaded on demand (6 files, ~26K tokens) |
-| `README.md` | End users | Installation, usage examples, what it covers |
-| `CLAUDE.md` | Contributors | Development guidelines, architecture decisions |
-| `LICENSE` | Everyone | Apache 2.0 legal terms |
+| File              | Audience     | Purpose                                                 |
+| ----------------- | ------------ | ------------------------------------------------------- |
+| `SKILL.md`        | AI Agents    | Core skill (~524 lines, ~4.4K tokens)                   |
+| `references/*.md` | AI Agents    | Reference files loaded on demand (6 files, ~26K tokens) |
+| `README.md`       | End users    | Installation, usage examples, what it covers            |
+| `AGENTS.md`       | Contributors | Development guidelines, architecture decisions          |
+| `LICENSE`         | Everyone     | Apache 2.0 legal terms                                  |
 
-## How Claude Skills Work
+## How Agent Skills Work
 
 ### Progressive Disclosure
 
 ```
 User: "Create a Terraform module with tests"
        ↓
-Claude: Scans skill metadata (~100 tokens)
+Agent: Scans skill metadata (~100 tokens)
        ↓
-Claude: "This matches terraform-skill activation triggers"
+Agent: "This matches terraform-skill activation triggers"
        ↓
-Claude: Loads full SKILL.md (~4,400 tokens)
+Agent: Loads full SKILL.md (~4,400 tokens)
        ↓
-Claude: Applies testing framework decision matrix
+Agent: Applies testing framework decision matrix
        ↓
 Response: Code following best practices
 ```
@@ -76,6 +73,7 @@ Response: Code following best practices
 - **Target:** Aim for under 500 lines for main SKILL.md (current: 524 lines - comprehensive core guidance)
 
 **Our Architecture:**
+
 - SKILL.md: 524 lines, ~4.4K tokens (comprehensive core guidance)
 - Reference files: 6 files totaling 4,091 lines, ~26K tokens
 - Progressive disclosure: ~56-70% token reduction for typical queries (vs loading all content)
@@ -85,6 +83,7 @@ Response: Code following best practices
 ### What Belongs in SKILL.md
 
 ✅ **Include:**
+
 - Terraform-specific patterns and idioms
 - Decision frameworks (when to use X vs Y)
 - Version-specific features (Terraform 1.6+, 1.9+, etc.)
@@ -93,6 +92,7 @@ Response: Code following best practices
 - Quick reference tables and decision matrices
 
 ✅ **Keep:**
+
 - Scannable format (tables, headers, visual hierarchy)
 - Imperative voice ("Use X", not "You should consider X")
 - Concrete examples with inline comments
@@ -101,6 +101,7 @@ Response: Code following best practices
 ### What Doesn't Belong
 
 ❌ **Exclude:**
+
 - Generic programming advice
 - Terraform syntax basics (covered in official docs)
 - Provider-specific resource details (use MCP tools)
@@ -111,7 +112,7 @@ Response: Code following best practices
 
 SKILL.md is organized by workflow phase:
 
-1. **When to Use This Skill** - Activation triggers for Claude
+1. **When to Use This Skill** - Activation triggers for agents
 2. **Core Principles** - Naming, structure, philosophy
 3. **Testing Strategy Framework** - Decision matrices
 4. **Module Development** - Best practices and patterns
@@ -127,6 +128,7 @@ Each section is self-contained for selective reading.
 ### Imperative Voice
 
 ✅ **Good:**
+
 ```markdown
 Use underscores in variable names, not hyphens:
 
@@ -135,6 +137,7 @@ Use underscores in variable names, not hyphens:
 ```
 
 ❌ **Bad:**
+
 ```markdown
 You should consider using underscores instead of hyphens
 in your variable names, as this is generally preferred.
@@ -143,6 +146,7 @@ in your variable names, as this is generally preferred.
 ### Scannable Format
 
 Use:
+
 - **Tables** for comparisons and decision matrices
 - **Code blocks** with inline comments
 - **Headers** for clear section breaks
@@ -162,15 +166,17 @@ Always mark version-specific features:
 ### This Is Not Traditional Software
 
 **No build/test/compile:**
+
 - It's documentation, not code
 - No automated test suite
 - No build artifacts
 
 **Validation approach:**
+
 1. Update SKILL.md
-2. Load in Claude Code (reload skills)
+2. Load in AI agent environment (reload skills)
 3. Test on real Terraform projects
-4. Observe if Claude applies patterns correctly
+4. Observe if agent applies patterns correctly
 5. Iterate based on results
 
 ### Testing Your Changes
@@ -178,9 +184,10 @@ Always mark version-specific features:
 **Before submitting a PR:**
 
 1. **Load the updated skill:**
+
    ```bash
-   # If you have local clone in ~/.claude/references/
-   # Claude Code auto-reloads on file changes
+   # If you have local clone in agent's skills directory
+   # Agent auto-reloads on file changes
    ```
 
 2. **Test with real queries:**
@@ -188,7 +195,7 @@ Always mark version-specific features:
    - "Review this configuration"
    - "What testing framework should I use?"
 
-3. **Verify Claude references the skill:**
+3. **Verify agent references the skill:**
    - Check if new patterns appear in responses
    - Ensure no conflicts with existing guidance
 
@@ -200,12 +207,14 @@ Always mark version-specific features:
 ### When to Update
 
 **Update the skill when:**
+
 - ✅ New Terraform major/minor versions introduce features
 - ✅ Community consensus emerges on patterns
 - ✅ Real-world usage reveals gaps or ambiguities
 - ✅ Anti-patterns discovered that should be warned against
 
 **Don't update for:**
+
 - ❌ Provider-specific resource changes (use MCP tools)
 - ❌ Minor version patches without feature changes
 - ❌ Personal preferences without community consensus
@@ -214,16 +223,17 @@ Always mark version-specific features:
 
 When this skill is used alongside Terraform MCP server:
 
-| Provides | Skill | MCP |
-|----------|-------|-----|
-| Best practices | ✅ | ❌ |
-| Code patterns | ✅ | ❌ |
-| Testing workflows | ✅ | ❌ |
-| Latest versions | ❌ | ✅ |
-| Registry docs | ❌ | ✅ |
-| Module search | ❌ | ✅ |
+| Provides          | Skill | MCP |
+| ----------------- | ----- | --- |
+| Best practices    | ✅    | ❌  |
+| Code patterns     | ✅    | ❌  |
+| Testing workflows | ✅    | ❌  |
+| Latest versions   | ❌    | ✅  |
+| Registry docs     | ❌    | ✅  |
+| Module search     | ❌    | ✅  |
 
 **Together they enable:**
+
 - Code generation following best practices
 - Up-to-date version constraints
 - Framework selection guidance
@@ -280,10 +290,10 @@ Edit `SKILL.md` following the guidelines above.
 ### 3. Test Locally
 
 ```bash
-# Copy to Claude skills directory for testing
-cp -r . ~/.claude/references/terraform-skill/
+# Copy to agent's skills directory for testing
+cp -r . ~/.agent/references/terraform-skill/
 
-# Test in Claude Code with real queries
+# Test in agent environment with real queries
 ```
 
 ### 4. Submit PR
@@ -295,6 +305,7 @@ git push origin feature/your-improvement
 ```
 
 Create PR with:
+
 - Clear description of what changed
 - Why the change improves the skill
 - How you tested it
@@ -302,6 +313,7 @@ Create PR with:
 ### 5. Review Process
 
 Maintainers will check:
+
 - Content accuracy
 - Token efficiency
 - Consistency with existing patterns
@@ -312,11 +324,13 @@ Maintainers will check:
 ### Maintaining Balance
 
 As Terraform evolves, balance:
+
 - **Completeness** vs **Token efficiency**
 - **Detail** vs **Scannability**
 - **Examples** vs **Reference**
 
 **Current Status:** SKILL.md is at 524 lines, slightly above the suggested 500-line target. This is justified by:
+
 - Comprehensive decision matrices (testing, count vs for_each)
 - Essential quick reference tables
 - Version-specific guidance (multiple Terraform versions)
@@ -329,8 +343,9 @@ Current sweet spot: ~4.4K tokens for core SKILL.md, with 6 reference files (~26K
 ### Long-term Vision
 
 This skill should:
+
 - Stay current with Terraform/OpenTofu releases
-- Remain the definitive Claude resource for Terraform
+- Remain the definitive AI agent resource for Terraform
 - Evolve with community consensus
 - Maintain production-grade quality standards
 
@@ -342,4 +357,4 @@ This skill should:
 
 ---
 
-**Remember:** You're not just editing docs - you're shaping how Claude understands and applies Terraform best practices. Quality matters.
+**Remember:** You're not just editing docs - you're shaping how AI agents understand and apply Terraform best practices. Quality matters.
